@@ -11,3 +11,4 @@ export default async function handler(req, res) {
   if (!email) return res.status(400).json({ subscribed: false });
   const result = await redis.get(`subscriber:${email.toLowerCase().trim()}`);
   return res.status(200).json({ subscribed: result === 'active' });
+}
